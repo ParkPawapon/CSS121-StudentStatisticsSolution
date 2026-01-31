@@ -1,0 +1,22 @@
+# .NET build outputs
+bin/
+obj/
+
+# user-specific
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Rider
+.idea/
+
+# Avalonia cache
+*.cache

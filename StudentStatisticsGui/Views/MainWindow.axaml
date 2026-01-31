@@ -1,0 +1,59 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:StudentStatisticsGui.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="640"
+        x:Class="StudentStatisticsGui.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Title="Student Statistics"
+        Width="900"
+        Height="640"
+        MinWidth="720"
+        MinHeight="520">
+
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+             to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainWindowViewModel/>
+    </Design.DataContext>
+
+    <ScrollViewer>
+        <StackPanel Margin="24" Spacing="12">
+            <TextBlock Text="Student Statistics" FontSize="26" FontWeight="SemiBold" />
+
+            <DataGrid ItemsSource="{Binding Students}"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      GridLinesVisibility="All"
+                      HeadersVisibility="All">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Id" Binding="{Binding Id}" Width="Auto" />
+                    <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" />
+                    <DataGridTextColumn Header="Score" Binding="{Binding Score, StringFormat={}{0:F2}}" Width="Auto" />
+                    <DataGridTextColumn Header="Grade" Binding="{Binding Grade}" Width="Auto" />
+                </DataGrid.Columns>
+            </DataGrid>
+
+            <TextBlock Text="สถิติรวม:" FontSize="18" FontWeight="SemiBold" Margin="0,8,0,0" />
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto">
+                <TextBlock Text="{Binding MaxStudentText}" />
+                <TextBlock Text="{Binding MinStudentText}" Grid.Column="1" />
+                <TextBlock Text="{Binding AverageText}" Grid.Row="1" />
+                <TextBlock Text="{Binding ModeText}" Grid.Row="1" Grid.Column="1" />
+                <TextBlock Text="{Binding MedianText}" Grid.Row="2" />
+                <TextBlock Text="{Binding StandardDeviationText}" Grid.Row="2" Grid.Column="1" />
+            </Grid>
+
+            <TextBlock Text="เส้นแบ่งเกรดที่ใช้:" FontSize="18" FontWeight="SemiBold" Margin="0,8,0,0" />
+            <StackPanel Spacing="4">
+                <TextBlock Text="{Binding BoundaryPlus2SdText}" />
+                <TextBlock Text="{Binding BoundaryPlusSdText}" />
+                <TextBlock Text="{Binding BoundaryAverageText}" />
+                <TextBlock Text="{Binding BoundaryMinusSdText}" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+
+</Window>
